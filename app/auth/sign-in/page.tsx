@@ -1,7 +1,20 @@
-import React from "react";
+import LoginForm from "@/components/feature/auth/login/loginForm";
+import Image from "next/image";
 
-const page = () => {
-  return <div>page</div>;
-};
+export default function SignInPage() {
+  return (
+    <div className="flex min-h-screen">
+      <LoginForm />
 
-export default page;
+      <div className="relative hidden overflow-hidden lg:block lg:w-1/2">
+        <Image
+          src="/bg.svg"
+          alt="Decorative Background"
+          fill
+          className="object-cover"
+          priority
+        />
+      </div>
+    </div>
+  );
+}

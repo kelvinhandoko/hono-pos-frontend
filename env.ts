@@ -6,15 +6,17 @@ export const env = createEnv({
     NODE_ENV: z
       .enum(["development", "production", "test"])
       .default("development"),
-    BASE_API_URL: z.url().default("http://localhost:3000"),
   },
 
+  client: {
+    NEXT_PUBLIC_BASE_API_URL: z.url(),
+  },
   /**
    * What object holds the environment variables at runtime. This is usually
    * `process.env` or `import.meta.env`.
    */
   runtimeEnv: process.env,
-
+  clientPrefix: "NEXT_PUBLIC_",
   /**
    * By default, this library will feed the environment variables directly to
    * the Zod validator.
